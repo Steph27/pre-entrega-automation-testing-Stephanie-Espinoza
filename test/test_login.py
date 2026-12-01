@@ -1,37 +1,33 @@
+from pages.login_page import LoginPage
 import pytest
-from selenium import webdriver
-from selenium.webdriver.common.by import By
+from utils.reader import read_users_csv
+from utils.logger import logger
 
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+@pytest.mark.parametrize(
+        "data",read_users_csv())
 
-def test_login_exitoso():
-    driver = webdriver.Edge()
-    
-    wait = WebDriverWait(driver, 10)
 
+def test_login(driver,data):
     try:
+        logger.info("Iniciando prueba de login")
+        login_page = LoginPage(driver) ##Se abre el navegador
+
         driver.get("https://www.saucedemo.com/")
+        logger.info("Pagina abierta correctamente")
 
-        usario = wait.until(EC.presence_of_element_located((By.ID, "user-name")))
-        password = wait.until(EC.presence_of_element_located((By.ID, "password")))
-        boton_login = wait.until(EC.element_to_be_clickable((By.ID, "login-button")))
+        login_page.login(data["usuario"], data["password"])
+        logger.info("Ingreso de credenciales")
 
-        usario.  send_keys("standard_user")
-        password.send_keys("secret_sauce")
-
-        boton_login.click()
-
-        assert "/inventory.html" in driver.current_url
-        
-        logo = driver.find_element(By.CLASS_NAME, "app_logo")
-        assert logo.text == "Swag Labs"
-
-        titulo = driver.find_element(By.CSS_SELECTOR, "[data-test='title']")
-        assert titulo.text == "Products"
-
-    finally:
-        driver.quit()
+        if data["tipo_usuario"] == "user_ok":
+            assert "/inventory" in driver.current_url
+            logger.info("Login exitoso")
+        elif data["tipo_usuario"] == "user_error":
+            error = login_page.obtener_mensaje_error()
+            assert "Epic sadface" in error 
+            logger.info("Prueba de mensaje de error valida")
+    except Exception:
+        logger.exception("Error durante la prueba de login")  
+        raise      
         
 
 

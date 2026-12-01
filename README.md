@@ -24,6 +24,9 @@ pip install pytest
 ```python
 pip install pytest-html
 ```
+```python
+pip install pytest-check
+```
 
 ## Ejecutar las pruebas
 ```python

@@ -1,52 +1,49 @@
-import pytest
 from selenium import webdriver
-from selenium.webdriver.common.by import By
 
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+from pages.login_page import LoginPage
+from pages.inventory_page import InventoryPage
+from pages.cart_page import CartPage
 
-# Caso de prueba carrito
-def test_cart():
-    driver = webdriver.Edge()
+from utils.reader import read_productos_json
+from utils.logger import logger
 
-    wait = WebDriverWait(driver, 10)
-
+def test_cart(driver):
     try:
-        #Login
+        logger.info("Inicializacion prueba de carrito")
+        login_page = LoginPage(driver)
+        inventory_page = InventoryPage(driver) 
+        cart_page = CartPage(driver)
 
+        logger.info("Ingresando a la pagina web de prueba")
         driver.get("https://www.saucedemo.com/")
+        logger.info("Ingreso de credenciales para iniciar sesion")
+        login_page.login("standard_user","secret_sauce")
+        logger.info("Sesion iniciada correctamente")
 
-        #En este login hacemos menos verificaciones ya que estamos enfocados en el carrito
+        logger.info("Lectura del primer producto desde archivo formato json")
+        producto = read_productos_json()[0] #Lee el primer producto del archivo productos.json
 
-        wait.until(EC.visibility_of_element_located((By.ID,"user-name"))).send_keys("standard_user")
-        password = driver.find_element(By.ID,"password")
-        boton_login = driver.find_element(By.ID,"login-button")
+        logger.info("Agregando producto al carrito")
+        inventory_page.agregar_producto(producto["nombre"])
 
-        password.send_keys("secret_sauce")
+        logger.info("Inciando verificacion de producto agregado al carrito")
+        #Validar que agrego el producto al carrito
+        assert inventory_page.obtener_contador_carrito() == "1"
+        logger.info("Prueba exitosa")
 
+        logger.info("Ir a la pagina del carrrito")
+        #Ir al carrito
+        inventory_page.ir_al_carrito()
 
-        boton_login.click()
+        logger.info("Iniciando prueba de comparacion de nombre producto")
+        #Validar nombre contra el JSON
+        assert cart_page.obtener_nombre_producto() == producto["nombre"]
+        logger.info("Prueba exitosa")
 
-        #Verificar que el contador del carrito se incremente correctamente  
-
-        primer_producto = wait.until(EC.visibility_of_element_located((By.CLASS_NAME, "inventory_item")))
-        nombre_producto = primer_producto.find_element(By.CLASS_NAME, "inventory_item_name").text
-        boton_agregar = primer_producto.find_element(By.TAG_NAME, "button")
-
-        boton_agregar.click()
-
-        contador_carrito = wait.until(EC.visibility_of_element_located((By.CLASS_NAME, "shopping_cart_badge")))
-        assert contador_carrito.text == "1"
-
-        #Navegar dentro del carrito
-        #Verificar que puedo clickear el elemento
-        
-        wait.until(EC.element_to_be_clickable((By.CLASS_NAME, "shopping_cart_link"))).click() 
-
-        #Verificar que aparece el producto en el carrito
-
-        nombre_producto_carrito = wait.until(EC.visibility_of_element_located((By.CLASS_NAME, "inventory_item_name"))).text
-        assert nombre_producto_carrito == nombre_producto
-
-    finally:
-        driver.quit()
+        logger.info("Iniciando prueba de comparacoin de precio producto")
+        #Validar precio contra el JSON
+        assert cart_page.obtener_precio_producto() == producto["precio"]
+        logger.info("Prueba exitosa")
+    except Exception:
+        logger.exception("Error durante la prueba del carrito")
+        raise
