@@ -1,5 +1,6 @@
 import pytest
 from selenium import webdriver
+from selenium.webdriver.edge.options import Options
 
 import pytest_html
 import pathlib
@@ -7,7 +8,7 @@ import base64
 
 @pytest.fixture
 def driver():
-    options = webdriver.EdgeOptions() 
+    options = Options() 
     
     options.add_argument("--headless=new")
     driver = webdriver.Edge(options=options)

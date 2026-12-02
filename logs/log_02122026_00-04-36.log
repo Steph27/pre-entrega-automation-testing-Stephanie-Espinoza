@@ -1,0 +1,15 @@
+2026-12-02 00:04:36,872 - WARNING - selenium.webdriver.common.selenium_manager - The msedgedriver version (157.0.4341.60) detected in PATH at C:\edgedriver_win64\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (158.0.4370.33); currently, msedgedriver 158.0.4370.45 is recommended for MicrosoftEdge 158.*, so it is advised to delete the driver in PATH and retry
+2026-12-02 00:04:38,234 - INFO - talento_tech - Iniciando prueba de login
+2026-12-02 00:04:38,764 - INFO - talento_tech - Pagina abierta correctamente
+2026-12-02 00:04:39,163 - INFO - talento_tech - Ingreso de credenciales
+2026-12-02 00:04:39,262 - INFO - talento_tech - Login exitoso
+2026-12-02 00:04:41,655 - WARNING - selenium.webdriver.common.selenium_manager - The msedgedriver version (157.0.4341.60) detected in PATH at C:\edgedriver_win64\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (158.0.4370.33); currently, msedgedriver 158.0.4370.45 is recommended for MicrosoftEdge 158.*, so it is advised to delete the driver in PATH and retry
+2026-12-02 00:04:43,145 - INFO - talento_tech - Iniciando prueba de login
+2026-12-02 00:04:43,659 - INFO - talento_tech - Pagina abierta correctamente
+2026-12-02 00:04:44,006 - INFO - talento_tech - Ingreso de credenciales
+2026-12-02 00:04:44,047 - INFO - talento_tech - Prueba de mensaje de error valida
+2026-12-02 00:04:46,382 - WARNING - selenium.webdriver.common.selenium_manager - The msedgedriver version (157.0.4341.60) detected in PATH at C:\edgedriver_win64\msedgedriver.exe might not be compatible with the detected MicrosoftEdge version (158.0.4370.33); currently, msedgedriver 158.0.4370.45 is recommended for MicrosoftEdge 158.*, so it is advised to delete the driver in PATH and retry
+2026-12-02 00:04:47,887 - INFO - talento_tech - Iniciando prueba de login
+2026-12-02 00:04:48,385 - INFO - talento_tech - Pagina abierta correctamente
+2026-12-02 00:04:48,708 - INFO - talento_tech - Ingreso de credenciales
+2026-12-02 00:04:48,748 - INFO - talento_tech - Prueba de mensaje de error valida
