@@ -35,4 +35,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: reporte-pytest-html
-          path: reports/report.html
+          path: reports/reporte.html

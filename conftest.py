@@ -11,8 +11,8 @@ def driver():
     options = Options() 
     
     options.add_argument("--headless=new")
-    options.add_argument("--no-sandbox")           # Obligatorio: evita bloqueo de seguridad en Linux/Ubuntu
-    options.add_argument("--disable-dev-shm-usage")# Obligatorio: evita crash por memoria /dev/shm limitada
+    options.add_argument("--no-sandbox")           # evita bloqueo de seguridad en Linux/Ubuntu
+    options.add_argument("--disable-dev-shm-usage") # evita crash por memoria /dev/shm limitada
     options.add_argument("--disable-gpu")
     driver = webdriver.Edge(options=options)
     driver.implicitly_wait(10)
