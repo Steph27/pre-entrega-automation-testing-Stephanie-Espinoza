@@ -10,7 +10,7 @@ def driver():
     options = webdriver.EdgeOptions() 
     #options.add_argument("--incognito") ##En mi caso no hizo falta poner incognito
     options.add_argument("--headless=new")
-    driver = webdriver.Chrome(options=options)
+    driver = webdriver.Edge(options=options)
     driver = webdriver.Edge()
     driver.implicitly_wait(10)
     yield driver
